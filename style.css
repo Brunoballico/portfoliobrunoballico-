@@ -1,0 +1,794 @@
+/* ESTILO GERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Alfa Slab One', sans-serif;
+    letter-spacing: 1px;
+}
+
+body {
+    background-color: #030011;
+    height: 100vh;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Variável com a altura do cabeçalho (será atualizada por JS) */
+:root {
+    --header-h: 64px;
+    /* fallback; o JS ajusta no load/resize */
+    --primary: #ff003c;
+}
+
+/* Layout em coluna: header (no fluxo) + main (área rolável) */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Área principal ocupando resto da tela; é o contêiner de scroll com snap */
+main {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    
+}
+
+.interface {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.flex {
+    display: flex;
+    ;
+}
+
+.btn-contato button {
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    background-color: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+h2.titulo {
+    color: var(--primary);
+    font-size: 38px;
+    text-align: center;
+}
+
+h2.titulo span {
+    color: #003CFF;
+    letter-spacing: 2px;
+}
+
+button:hover,
+form .btn-enviar input:hover {
+    box-shadow: 0px 0px 8px var(--primary);
+    transform: scale(1.05);
+}
+
+/* ESTILO DO CABEÇALHO */
+header {
+    padding: 4px 4%;
+    background-color: #030011;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    /* header claro */
+}
+
+header>.interface {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header a {
+    color: #fff;
+    /* links escuros sobre header claro */
+    text-decoration: none;
+    display: inline-block;
+    transition: .2s;
+    font-size: 13px;
+    line-height: 1;
+}
+
+header .logo img {
+    width: 80px;
+    /* logo ainda menor */
+    height: auto;
+    display: block;
+}
+
+header nav.menu-desktop a:hover {
+    color: #fff;
+    transform: scale(1.03);
+}
+
+header nav ul {
+    list-style-type: none;
+}
+
+header nav.menu-desktop ul li {
+    display: inline-block;
+    padding: 0 8px;
+    /* espaçamento ainda menor entre itens */
+}
+
+/* ESTILO DO MENU MOBILE */
+.btn-abrir-menu i {
+    color: #ff003c;
+    font-size: 20px;
+}
+
+.menu-mobile {
+    background-color: var(--primary);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 999999;
+    width: 0%;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.menu-mobile.abrir-menu {
+    width: 70%;
+}
+
+.menu-mobile.abrir-menu~.overlay-menu {
+    display: block;
+}
+
+.menu-mobile .btn-fechar {
+    padding: 20px 4%;
+}
+
+
+
+
+.menu-mobile .btn-fechar i {
+    color: #fff;
+    font-size: 40px;
+}
+
+.menu-mobile nav ul {
+    text-align: right;
+}
+
+.menu-mobile nav ul li a {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 100;
+    padding: 20px 8%;
+    display: block;
+}
+
+.menu-mobile nav ul li a:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+.overlay-menu {
+    background-color: #000000a7;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 888888;
+    display: none;
+}
+
+/* ESTILO DO TOPO DO SITE */
+section.topo-do-site {
+    padding: 40px 4%;
+}
+
+section.topo-do-site .flex {
+    align-items: center;
+    justify-content: center;
+    gap: 90px;
+}
+
+.topo-do-site h1 {
+    color: #003CFF;
+    font-size: 40px;
+    line-height: 40px;
+    letter-spacing: 2px;
+}
+
+.topo-do-site .txt-topo-site h1 .cor-visual {
+    color: var(--primary);
+}
+
+.topo-do-site .txt-topo-site h1 .cor-digital {
+    color: #003CFF;
+}
+
+
+.topo-do-site .txt-topo-site p {
+    color: #fff;
+    margin: 40px 0;
+}
+
+.topo-do-site .img-topo-site img {
+    position: relative;
+    animation: flutuar 2s ease-in-out infinite alternate;
+}
+
+
+@keyframes flutuar {
+    0% {
+        top: 0;
+    }
+
+    100% {
+        top: 30px;
+    }
+}
+
+/* Separadores entre telas: espaço e linha suave no fim de cada seção */
+.topo-do-site,
+.especialidades,
+.sobre,
+.portfolio,
+.formulario {
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--primary);
+    /* cada seção ocupa a altura disponível dentro de <main> (assim não aparece pedaço da próxima)
+       e participa do scroll-snap do contêiner <main> */
+    min-height: 100%;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    /* brilho branco suave apenas acima da linha */
+    box-shadow: 0 -12px 30px -8px #ffffff1d;
+}
+
+/* ESTILO DAS ESPECIALIDADES */
+section.especialidades {
+    padding: 40px 4%;
+}
+
+section.especialidades .flex {
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+}
+
+.especialidades .especialidades-box {
+    color: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 45px;
+    transition: .2s;
+}
+
+.especialidades .especialidades-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #003CFF;
+}
+
+.especialidades .especialidades-box i {
+    font-size: 70px;
+    color: var(--primary);
+}
+
+.especialidades .especialidades-box h3 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+/* ESTILO DO SOBRE */
+section.sobre {
+    padding: 80px 4%;
+    /* ocupar exatamente a área visível restante (viewport menos header) */
+    min-height: auto;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+section.sobre .flex {
+    align-items: center;
+    gap: 60px;
+}
+
+.sobre .txt-sobre {
+    color: var(--primary);
+}
+
+.sobre .txt-sobre h2 {
+    font-size: 35px;
+    line-height: 40px;
+    margin-bottom: 30px;
+}
+
+.sobre .txt-sobre h2 span {
+    color: #003CFF;
+    display: block;
+    letter-spacing: 2px;
+}
+
+.sobre .txt-sobre p {
+    margin: 20px 0;
+    text-align: left;
+    color: #fff; /* texto branco conforme solicitado */
+}
+
+.btn-social button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--primary);
+    font-size: 22px;
+    cursor: pointer;
+    margin: 0 2px;
+    transition: .2s;
+    outline: none;
+    box-shadow: none;
+
+}
+
+.btn-social a:focus,.btn-social a:active,.btn-social button:focus{
+    outline: none;
+    box-shadow: none;
+    text-decoration: none !important;
+}
+.btn-social a,
+.btn-social a * {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* ESTILO DO PORTFÓLIO */
+section.portfolio {
+    padding: 80px 4%;
+    /* brilho branco suave apenas acima da linha do portfólio */
+    box-shadow: 0 -12px 30px -8px #ffffff1d;
+}
+
+.img-port {
+    width: 360px;
+    height: 460px;
+    background-size: cover;
+    background-position: 0% 100%;
+    transition: background-position 8s ease, transform .2s ease;
+    will-change: background-position, transform;
+    cursor: pointer;
+    border-radius: 40px;
+    position: relative;
+}
+
+.img-port:hover {
+    background-position: 100% 100%;
+}
+
+/* Aplicar efeitos :hover apenas em dispositivos que suportam hover (desktop)
+   e manter a versão mobile conforme especificada. */
+@media (hover: hover) and (min-width: 769px) {
+    .img-port:hover {
+        background-position: 100% 100%;
+        transform: scale(1.05);
+        z-index: 2;
+    }
+}
+
+/* Tornar projetos específicos (5,8) rápidos como os demais */
+section.portfolio .flex > .img-port:nth-child(5),
+section.portfolio .flex > .img-port:nth-child(8) {
+    transition: background-position 2s ease, transform .2s ease;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0000008d;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    opacity: 0;
+    transition: .5s;
+    letter-spacing: 2px;
+}
+
+.overlay:hover {
+    opacity: 1;
+}
+
+/* ESTILO DO FORMULÁRIO DE CONTATO */
+section.formulario {
+    padding: 80px 4%;
+}
+
+form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    background-color: #242424;
+    border: 0;
+    outline: 0;
+    padding: 20px 15px;
+    border-radius: 15px;
+    color: #fff;
+    font-size: 15px;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #888;
+}
+
+form textarea {
+    resize: none;
+    max-height: 200px;
+}
+
+form .btn-enviar {
+    margin-top: 20px;
+    text-align: center;
+}
+
+form .btn-enviar input {
+    width: 120px;
+    background-color: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+/* ESTILO DO RODAPÉ */
+
+footer {
+    padding: 30px 4%;
+    /* Removida a sombra/caixa para eliminar o bloco visível abaixo do botão ENVIAR */
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Modal / lightbox do portfólio */
+.project-modal{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.75);
+    z-index: 120000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s ease, visibility .18s ease;
+    padding: 24px;
+}
+.project-modal.open{
+    opacity: 1;
+    visibility: visible;
+}
+.pm-content{
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    max-height: 90vh;
+    background: transparent;
+    border-radius: 12px;
+    padding: 18px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.pm-img{
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(90vh - 100px);
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+.pm-caption{
+    margin-top: 12px;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+}
+.pm-close{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--primary);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* Quando o modal estiver aberto, evitar scroll do main */
+.modal-open main{
+    overflow: hidden !important;
+}
+
+/* acessibilidade: foco nas imagens do portfólio como botões */
+.img-port[role="button"]:focus{
+    outline: 3px solid var(--primary);
+    outline-offset: 6px;
+}
+
+footer .flex {
+    justify-content: space-between;
+}
+
+footer .line-footer {
+    padding: 20px 05px;
+
+}
+
+.borda {
+    border-top: 2px solid var(--primary);
+}
+
+footer .line-footer p i {
+    color: #fff;
+    font-size: 22px;
+}
+
+footer .line-footer p a {
+    color: #fff;
+}
+
+/* Forçar tamanhos diferentes para desktop e mobile (opção 1)
+   Desktop: tamanho fixo; Mobile: largura responsiva até 360px */
+@media (min-width: 769px) {
+    .img-port {
+        width: 360px;
+        height: 460px;
+        background-size: cover;
+        background-position: 0% 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .img-port {
+        width: 100%;
+        max-width: 360px;
+        /* garante altura visível no mobile para que o background apareça */
+        height: 260px;
+        aspect-ratio: 360 / 460;
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* garante que o container não force encolhimento inesperado */
+    section.portfolio .flex>.img-port {
+        flex: 0 0 auto;
+    }
+}
+
+@media screen and (max-width: 1034px) {
+
+    /* CLASSES GERAIS */
+    .flex {
+        flex-direction: column;
+    }
+
+    h2.titulo {
+        font-size: 35px;
+        line-height: 40px;
+    }
+
+    /*CABEÇALHO*/
+    .menu-desktop,
+    .btn-contato {
+        display: none;
+    }
+}
+
+/* TOPO DO SITE */
+
+section.topo-do-site .flex {
+    gap: 40px;
+}
+
+section.topo-do-site {
+    padding: 20px 8%;
+}
+
+.topo-do-site h1 {
+    font-size: 32px;
+}
+
+.topo-do-site .img-topo-site img {
+    /* Permite que a imagem seja responsiva, mas também respeite um tamanho maior
+       definido no HTML ou por outra regra CSS quando o container permitir. */
+    max-width: 100%;
+    width: auto;
+    height: auto;
+}
+
+/* Forçar tamanho maior no desktop quando desejado (não afeta mobile) */
+@media (min-width: 769px) {
+    section.topo-do-site .img-topo-site img {
+        width: 500px;
+        max-width: none;
+        height: auto;
+    }
+
+}
+
+/* ESTILO DAS ESPECIALIDADES */
+section.especialidades {
+    padding: 40px 8%;
+}
+
+/* Mobile: garantir que especialidades não corte */
+@media (max-width: 1034px) {
+    section.especialidades {
+        padding: 40px 4%;
+    }
+    
+    section.especialidades .flex {
+        gap: 30px;
+    }
+    
+    .especialidades .especialidades-box {
+        width: 100%;
+        padding: 30px 20px;
+        margin-top: 20px;
+    }
+}
+
+/* SOBRE */
+section.sobre {
+    padding: 80px 8%;
+}
+
+.sobre .txt-sobre h2 {
+    font-size: 34px;
+    line-height: 40px;
+    text-align: center;
+}
+
+.btn-social {
+    text-align: center;
+}
+
+/* Mobile: alinhar título à esquerda */
+@media (max-width: 1034px) {
+    .sobre .txt-sobre h2 {
+        text-align: left;
+    }
+}
+
+.img-sobre img {
+    width: 100%;
+}
+
+/* Desktop: aumentar espaço reservado para a imagem na seção 'sobre' */
+@media (min-width: 1035px) {
+    section.sobre .img-sobre {
+        flex: 0 0 420px;
+        /* largura fixa reservada para a imagem */
+    }
+
+    section.sobre .txt-sobre {
+        flex: 1;
+        /* texto ocupa o restante do espaço */
+    }
+
+    section.sobre .img-sobre img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+}
+
+/* PORTFÓLIO */
+section.portfolio {
+    padding: 80px 8%;
+}
+
+/* Scrollbar personalizada para o contêiner principal <main> */
+/* Chromium / WebKit */
+main::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+main::-webkit-scrollbar-track {
+    background: #0a0a0a;
+    border-radius: 10px;
+}
+
+main::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+    border: 3px solid #000;
+}
+
+main::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Firefox */
+main {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) #0a0a0a;
+}
+
+section.portfolio .flex {
+    gap: 90px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 80px;
+}
+
+/*RODAPÉ*/
+/*RODAPÉ*/
+footer .flex {
+    flex-direction: column;
+    gap: 30px;
+}
+
+footer .line-footer {
+    padding: 20px 05px;
+    text-align: center;
+    /* Alinha o conteúdo (incluindo logo e botões) ao centro no mobile */
+}
+
+/* * CORREÇÃO: Garante que os botões do rodapé tenham a cor de fundo correta, 
+ * ignorando a remoção de 'background: none' que você tinha.
+ */
+footer .btn-social button {
+    /* Estilos de botão base (cores e forma) */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--primary);
+    /* Cor de fundo VITAL */
+    font-size: 22px;
+    cursor: pointer;
+    margin: 0 2px;
+    transition: .2s;
+
+    /* Remove sombra/bordas se estiverem aparecendo, mantendo o fundo */
+    box-shadow: none !important;
+    outline: none !important;
+}
